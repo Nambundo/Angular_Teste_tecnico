@@ -1,135 +1,229 @@
-# Attornatus • Listagem de Usuários
+# 👥 Attornatus - Gerenciamento de Usuários
 
-Aplicação Angular 17 (standalone) para gestão de usuários: listagem em tabela
-com ordenação, paginação, alteração de status inline, cadastro/edição/exclusão
-em modal, tema claro/escuro/automático e cobertura de testes.
+Aplicação desenvolvida como solução para o desafio técnico de **Desenvolvedor Front-end (Angular)**, utilizando Angular 17, Angular Material, NgRx, Signals, RxJS e Jest.
 
-## Stack
+O projeto implementa um sistema de gerenciamento de usuários com foco em boas práticas de arquitetura, componentização, gerenciamento de estado, reatividade e testes unitários.
 
-| Requisito             | Escolha                                                              |
-| ---------------------- | ---------------------------------------------------------------------- |
-| Framework               | Angular 17 (standalone components, sem NgModules)                    |
-| UI                      | Angular Material 17 (tema `indigo-pink` + variáveis CSS customizadas) |
-| Gerência de estado      | **NgRx** (arquitetura principal) + **Signals** (estado local/derivado) |
-| Dados assíncronos       | RxJS (`debounceTime`, `switchMap`, `mergeMap`, `catchError`, `withLatestFrom`) |
-| Testes                  | Jest + `jest-preset-angular`                                            |
+---
 
-### Por que NgRx + Signals dessa forma
+## 🚀 Tecnologias Utilizadas
 
-- **NgRx é a arquitetura principal** do domínio "usuários": todo o fluxo de
-  carregar, criar, editar, atualizar status e excluir usuários passa por
-  Actions → Reducer → Effects, com o `UsersApiService` mockado sendo chamado
-  exclusivamente pelos Effects (`users.effects.ts`).
-- Uma **Facade** (`UsersFacade`) expõe o estado do Store como **Signals** (via
-  `toSignal`), então os componentes nunca lidam com `Observable`/`async pipe`
-  diretamente — só leem Signals e chamam métodos que despacham Actions.
-- **Signals também cobrem o estado local e derivado da UI** que não faz
-  sentido morar no Store global: ordenação da tabela, página atual, tamanho de
-  página, e os totais/estatísticas exibidos no topo (`computed()` sobre a
-  lista de usuários).
-- **RxJS no filtro**: o campo de busca usa `debounceTime(300)` +
-  `distinctUntilChanged()` diretamente no componente antes de despachar a
-  Action de busca — evitando disparar uma ação (e uma "requisição") a cada
-  tecla digitada.
+- Angular 17 (Standalone Components)
+- TypeScript
+- Angular Material 17
+- NgRx (Store + Effects) + Signals
+- RxJS
+- SCSS (com variáveis CSS para temas claro/escuro)
+- Jest + jest-preset-angular
 
-## Como rodar
+---
 
-\`\`\`bash
+## ✨ Funcionalidades
+
+### Usuários
+- ✅ Listagem de usuários em tabela
+- ✅ Cadastro de usuário (modal)
+- ✅ Edição de usuário (modal, preenchido automaticamente)
+- ✅ Visualização detalhada (modal somente leitura)
+- ✅ Exclusão com confirmação
+- ✅ Alteração de status (Ativo / Inativo / Pendente / Bloqueado) direto na listagem
+- ✅ Pesquisa por nome ou e-mail, com debounce de 300ms
+- ✅ Ordenação por colunas (usuário, e-mail, telefone, status)
+- ✅ Paginação (itens por página configurável)
+
+### Interface
+- ✅ Tema Claro / Escuro / Automático (segue o sistema operacional, persistido no navegador)
+- ✅ Layout responsivo
+- ✅ Notificações locais das últimas ações (criação, edição, exclusão, troca de status)
+- ✅ Componentização (componentes de apresentação isolados em `ui/`)
+- ✅ Material Design
+
+### Validações
+- ✅ E-mail obrigatório e com formato válido
+- ✅ CPF obrigatório e validado (dígito verificador real, não só formato)
+- ✅ Telefone obrigatório e validado
+- ✅ Mensagens de erro por campo
+- ✅ Botão "Salvar" desabilitado enquanto o formulário for inválido ou a requisição estiver em andamento
+
+> **Nota:** os dados são mockados em memória (`UsersApiService`), com latência artificial simulando uma API real. Isso significa que a listagem **não persiste entre recarregamentos de página** — é o comportamento esperado, não um bug.
+
+---
+
+## ⭐ Diferenciais Implementados
+
+- Angular Standalone Components (nenhum NgModule de feature)
+- **NgRx como arquitetura principal** do domínio de usuários (actions, reducer, effects, seletores)
+- **Signals** para estado local e derivado da UI (ordenação, paginação, notificações, estatísticas)
+- RxJS com operadores reais em uso (`debounceTime`, `distinctUntilChanged`, `switchMap`, `mergeMap`, `withLatestFrom`, `catchError`, `take`, `finalize`)
+- Facade que traduz o Store em Signals, evitando `async pipe`/`subscribe` espalhado pelos componentes
+- Dialogs reutilizáveis (`ConfirmDialogComponent` genérico para qualquer confirmação)
+- Responsividade
+- Tema Claro / Escuro / Automático
+- Validações customizadas (CPF com dígito verificador, telefone)
+- Paginação e ordenação client-side
+- Melhorias visuais em relação ao protótipo original (tabela em vez de cards simples, alteração de status inline, modal de visualização, notificações)
+- Cobertura de testes superior ao mínimo solicitado
+
+---
+
+## 🤔 Decisões técnicas
+
+**Por que NgRx *e* Signals, e não só um dos dois?**
+NgRx é a fonte da verdade do domínio "usuários": toda mutação (criar, editar, excluir, trocar status) passa por Actions → Reducer → Effects, com o `UsersApiService` sendo chamado exclusivamente pelos Effects. Uma `UsersFacade` expõe esse estado como **Signals** (via `toSignal`), então os componentes nunca lidam com `Observable` diretamente.
+
+Já o estado que é *só da tela* — coluna de ordenação, página atual, notificações locais, estatísticas derivadas — vive como Signals comuns dentro do próprio componente. Colocar isso no Store global adicionaria boilerplate sem nenhum ganho real, já que nada disso precisa ser compartilhado entre features ou sobreviver a navegação.
+
+**Por que RxJS no filtro de busca?**
+O campo de pesquisa usa `debounceTime(300)` + `distinctUntilChanged()` diretamente no componente, antes de despachar a Action de busca — evitando disparar uma ação (e uma "requisição") a cada tecla digitada.
+
+---
+
+## 📂 Estrutura do Projeto
+
+```
+src/
+├── app/
+│   ├── core/
+│   │   ├── models/          # Tipos de domínio (User, status, papel...)
+│   │   ├── services/        # UsersApiService (API mockada em memória)
+│   │   ├── theme/           # ThemeService (Signals) — claro/escuro/automático
+│   │   └── validators/      # Validadores customizados (CPF, telefone)
+│   │
+│   ├── features/
+│   │   └── users/
+│   │       ├── data-access/         # NgRx: actions, reducer, effects, facade
+│   │       ├── ui/                  # Componentes de apresentação (dumb)
+│   │       │   ├── user-table-row/
+│   │       │   ├── user-status-badge/
+│   │       │   ├── user-stats/
+│   │       │   └── user-view-dialog/
+│   │       ├── user-list/           # Página: toolbar, tabela, paginação
+│   │       └── user-form-dialog/    # Modal de criação/edição
+│   │
+│   ├── shared/
+│   │   └── confirm-dialog/  # Diálogo de confirmação genérico
+│   │
+│   ├── app.component.ts
+│   ├── app.config.ts        # provideStore / provideState / provideEffects
+│   └── app.routes.ts
+│
+├── styles.scss               # Variáveis CSS dos temas claro/escuro
+└── index.html
+```
+
+---
+
+## ⚙️ Requisitos
+
+- Node.js 18.13 ou superior (recomendado 20+)
+- npm 9 ou superior
+- Angular CLI 17
+
+---
+
+## ▶️ Instalação
+
+Clone o repositório:
+
+```bash
+git clone https://github.com/SEU_USUARIO/attornatus-usuarios.git
+```
+
+Entre na pasta do projeto:
+
+```bash
+cd attornatus-usuarios
+```
+
+Instale as dependências:
+
+```bash
 npm install
-npm start        # ng serve -> http://localhost:4200
-\`\`\`
+```
 
-A rota raiz redireciona para `/usuarios`.
+---
 
-## Como rodar os testes
+## ▶️ Executando a aplicação
 
-\`\`\`bash
-npm test              # roda a suite uma vez com relatorio de cobertura no terminal
-npm run test:watch    # modo watch
-npm run test:coverage # gera relatorio HTML em ./coverage/lcov-report/index.html
-\`\`\`
+```bash
+npm start
+```
 
-Situação atual: **101 testes, 100% passando, ~90% de cobertura de statements**
-(bem acima dos 60% pedidos), cobrindo reducer, effects, facade, validadores,
-serviço mockado, tema e todos os componentes.
+A aplicação estará disponível em:
 
-## Estrutura de pastas
+```
+http://localhost:4200
+```
 
-\`\`\`
-src/app
-├── core/
-│   ├── models/user.model.ts            # Tipos de domínio (User, status, papel...)
-│   ├── services/users-api.service.ts   # "data-access": API mockada em memória
-│   ├── theme/theme.service.ts          # Tema claro/escuro/automático (Signals)
-│   └── validators/                     # Validadores customizados (CPF, telefone)
-├── features/users/
-│   ├── data-access/                    # NgRx: actions, reducer, effects, facade
-│   │   ├── users.actions.ts
-│   │   ├── users.reducer.ts            # createFeature (reducer + seletores)
-│   │   ├── users.effects.ts
-│   │   ├── users.facade.ts             # Ponte Store -> Signals para a UI
-│   │   └── users.state.ts
-│   ├── ui/                             # Componentes de apresentação (dumb)
-│   │   ├── user-table-row/             # Linha da tabela (selector de atributo)
-│   │   ├── user-status-badge/          # Badge de status + menu de alteração
-│   │   ├── user-stats/                 # Cards de estatísticas do topo
-│   │   └── user-view-dialog/           # Modal somente leitura
-│   ├── user-list/                      # Página: toolbar, tabela, paginação
-│   └── user-form-dialog/               # Modal de criação/edição (Reactive Forms)
-├── shared/confirm-dialog/              # Diálogo de confirmação genérico (exclusão)
-├── app.routes.ts
-└── app.config.ts                       # provideStore/provideState/provideEffects
-\`\`\`
+---
 
-## Funcionalidades
+## 🧪 Executando os testes
 
-### Listagem
-- Tabela com colunas ordenáveis (usuário, e-mail, telefone, status) e
-  paginação (itens por página + navegação primeira/anterior/próxima/última).
-- Cards de estatísticas: total de usuários, usuários ativos e último acesso.
-- Campo de pesquisa por nome com **debounce de 300ms** (RxJS no componente).
-- Estado de **loading**, **erro** (com "Tentar novamente") e **vazio**.
-- Alteração de **status** (Ativo/Inativo/Pendente/Bloqueado) direto na tabela,
-  via menu no próprio badge.
-- Ações por usuário: **visualizar** (modal somente leitura), **editar**,
-  **excluir** (com diálogo de confirmação) e um menu "mais ações".
-- Tema **claro/escuro/automático** (segue o sistema operacional), persistido
-  no navegador.
+O projeto usa **Jest** (não Karma/Jasmine), então os testes rodam com:
 
-### Cadastro / edição (modal)
-- Formulário reativo com e-mail, nome, CPF, telefone e tipo de telefone.
-- Validações por campo, incluindo **CPF com dígito verificador real** e
-  telefone com validação de quantidade de dígitos.
-- Botão "Salvar" desabilitado enquanto o formulário for inválido ou enquanto
-  a requisição estiver em andamento.
-- Em edição, o formulário é preenchido automaticamente.
+```bash
+npm test
+```
 
-## Requisitos técnicos atendidos
+Modo watch:
 
-- **RxJS além de `map`/`tap`**: `debounceTime`, `distinctUntilChanged`,
-  `switchMap`, `mergeMap`, `withLatestFrom`, `catchError`, `take`, `finalize` —
-  todos em uso real nos Effects, na Facade e nos componentes.
-- **Componentes 100% standalone** (nenhum `NgModule` de feature).
-- **Sem memory leaks**: `takeUntilDestroyed` no filtro de busca; diálogos e
-  chamadas da Facade usam Observables que completam sozinhos (`take(1)`,
-  `afterClosed()`), sem `subscribe` pendurado.
-- **Cobertura de testes > 60%** com Jest (atualmente ~90%).
+```bash
+npm run test:watch
+```
 
-## Diferenciais implementados
+Relatório de cobertura (gera HTML em `coverage/lcov-report/index.html`):
 
-- **NgRx como arquitetura principal**, com separação clara de
-  actions/reducer/effects/facade — o equivalente, dentro de um único projeto
-  Angular CLI, a uma lib `data-access-users` de um monorepo Nx. As pastas
-  `ui/` (componentes de apresentação) e `user-list`/`user-form-dialog`
-  (feature) reforçam essa mesma separação.
-- **Paginação** e **ordenação** client-side na listagem (Signals computados).
-- Validação real de CPF (dígito verificador) e de telefone.
-- Alteração de status, exclusão com confirmação e modal de visualização —
-  melhorias em relação ao protótipo original.
-- Tema claro/escuro/automático.
+```bash
+npm run test:coverage
+```
 
-## Diferenciais não implementados (e por quê)
+### Resultado atual
 
-- **Nx Monorepo**: mantive um único projeto Angular CLI para reduzir a
-  complexidade de setup; a separação de responsabilidades (data-access /
-  feature / ui) foi replicada via pastas, como descrito acima.
+```
+Test Suites: 15 passed
+Tests:       105 passed
+```
+
+| Métrica | Cobertura |
+|---------|----------:|
+| Statements | **90%** |
+| Lines | **91%** |
+| Functions | **86%** |
+| Branches | **64%** |
+
+---
+
+## 📦 Build de Produção
+
+```bash
+npm run build
+```
+
+Os arquivos gerados ficam em `dist/attornatus-usuarios`.
+
+---
+
+## 🏛 Arquitetura
+
+O projeto segue uma arquitetura **Feature First**, priorizando:
+
+- Separação de responsabilidades (`core` / `features` / `shared`)
+- Componentização (componentes "burros" de apresentação separados dos containers)
+- Reutilização de código
+- Escalabilidade e manutenibilidade
+
+Práticas de Angular moderno adotadas:
+
+- Standalone Components
+- Reactive Forms
+- Signals (estado local e derivado)
+- NgRx Store, Effects e Selectors (estado de domínio)
+- RxJS (filtros, orquestração assíncrona)
+- `ChangeDetectionStrategy.OnPush` na maioria dos componentes
+- `takeUntilDestroyed` para evitar memory leaks em subscriptions
+
+---
+
+## 📄 Licença
+
+Projeto desenvolvido exclusivamente para fins de avaliação técnica.
