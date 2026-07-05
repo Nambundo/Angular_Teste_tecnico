@@ -1,10 +1,12 @@
-# 👥 Attornatus - Gerenciamento de Usuários
+# 👥 Gerenciamento de Usuários
 
 Aplicação desenvolvida como solução para o desafio técnico de **Desenvolvedor Front-end (Angular)**, utilizando Angular 17, Angular Material, NgRx, Signals, RxJS e Jest.
 
 O projeto implementa um sistema de gerenciamento de usuários com foco em boas práticas de arquitetura, componentização, gerenciamento de estado, reatividade e testes unitários.
 
----
+<img width="1901" height="912" alt="1" src="https://github.com/user-attachments/assets/db9b07eb-c059-45d1-953f-13a99f162d1f" />
+
+<img width="1907" height="902" alt="8" src="https://github.com/user-attachments/assets/01be4a52-2484-4308-8bb5-283f2eece05b" />
 
 ## 🚀 Tecnologias Utilizadas
 
