@@ -1,0 +1,31 @@
+<div class="stats">
+  <div class="stat-card">
+    <div class="stat-card__icon stat-card__icon--blue">
+      <mat-icon>group</mat-icon>
+    </div>
+    <div class="stat-card__body">
+      <span class="stat-card__label">Total de usuários</span>
+      <span class="stat-card__value">{{ total }}</span>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-card__icon stat-card__icon--green">
+      <mat-icon>person</mat-icon>
+    </div>
+    <div class="stat-card__body">
+      <span class="stat-card__label">Usuários ativos</span>
+      <span class="stat-card__value">{{ active }}</span>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-card__icon stat-card__icon--purple">
+      <mat-icon>schedule</mat-icon>
+    </div>
+    <div class="stat-card__body">
+      <span class="stat-card__label">Último acesso</span>
+      <span class="stat-card__value stat-card__value--small">{{ lastAccessLabel }}</span>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,64 @@
+<td class="col-user">
+  <div class="user-cell">
+    <span class="avatar">{{ initials() }}</span>
+    <div class="user-cell__text">
+      <span class="user-cell__name">{{ user.name }}</span>
+      <span class="user-cell__email-mobile">{{ user.email }}</span>
+    </div>
+  </div>
+</td>
+
+<td class="col-email">{{ user.email }}</td>
+
+<td class="col-phone">
+  <div class="phone-cell">
+    <span>{{ user.phone }}</span>
+    <span class="phone-cell__type">{{ phoneTypeLabel() }}</span>
+  </div>
+</td>
+
+<td class="col-status">
+  <app-user-status-badge
+    [status]="user.status"
+    [updating]="statusUpdating"
+    (statusChange)="onStatusChange($event)"
+  ></app-user-status-badge>
+</td>
+
+<td class="col-actions">
+  <div class="actions-cell">
+    <button
+      mat-icon-button
+      type="button"
+      matTooltip="Visualizar"
+      aria-label="Visualizar usuário"
+      (click)="view.emit(user)"
+    >
+      <mat-icon>visibility</mat-icon>
+    </button>
+    <button
+      mat-icon-button
+      type="button"
+      matTooltip="Editar"
+      aria-label="Editar usuário"
+      (click)="edit.emit(user)"
+    >
+      <mat-icon>edit</mat-icon>
+    </button>
+    <button
+      mat-icon-button
+      type="button"
+      class="danger-icon"
+      matTooltip="Excluir"
+      aria-label="Excluir usuário"
+      [disabled]="deleting"
+      (click)="remove.emit(user)"
+    >
+      @if (deleting) {
+        <mat-spinner diameter="18"></mat-spinner>
+      } @else {
+        <mat-icon>delete</mat-icon>
+      }
+    </button>
+  </div>
+</td>

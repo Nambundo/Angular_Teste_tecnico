@@ -1,0 +1,264 @@
+<mat-toolbar class="toolbar">
+  <button mat-icon-button class="toolbar__icon-btn" aria-label="Menu" type="button">
+    <mat-icon>menu</mat-icon>
+  </button>
+
+  <div class="toolbar__center">
+    <mat-form-field appearance="outline" class="toolbar__search" subscriptSizing="dynamic">
+      <mat-icon matPrefix>search</mat-icon>
+      <input
+        matInput
+        type="text"
+        placeholder="Pesquisar usuários..."
+        [formControl]="searchControl"
+        aria-label="Pesquisar usuários por nome"
+      />
+    </mat-form-field>
+  </div>
+
+  <div class="toolbar__actions">
+    <button
+      mat-icon-button
+      class="toolbar__icon-btn"
+      type="button"
+      aria-label="Aparência"
+      [matMenuTriggerFor]="themeMenu"
+    >
+      <mat-icon>{{ theme.effectiveTheme() === 'dark' ? 'dark_mode' : 'light_mode' }}</mat-icon>
+    </button>
+
+    <mat-menu #themeMenu="matMenu" class="theme-menu-panel">
+      <div class="theme-menu-title">Aparência</div>
+      <button mat-menu-item (click)="theme.setMode('light')">
+        <mat-icon>light_mode</mat-icon>
+        <span>Claro</span>
+        @if (theme.mode() === 'light') {
+          <mat-icon class="check">check</mat-icon>
+        }
+      </button>
+      <button mat-menu-item (click)="theme.setMode('dark')">
+        <mat-icon>dark_mode</mat-icon>
+        <span>Escuro</span>
+        @if (theme.mode() === 'dark') {
+          <mat-icon class="check">check</mat-icon>
+        }
+      </button>
+      <button mat-menu-item (click)="theme.setMode('system')">
+        <mat-icon>desktop_windows</mat-icon>
+        <span>
+          Automático
+          <small>Seguir sistema</small>
+        </span>
+        @if (theme.mode() === 'system') {
+          <mat-icon class="check">check</mat-icon>
+        }
+      </button>
+    </mat-menu>
+
+    <button
+      mat-icon-button
+      class="toolbar__icon-btn"
+      type="button"
+      aria-label="Notificações"
+      [matMenuTriggerFor]="notificationsMenu"
+      (menuOpened)="onNotificationsOpened()"
+    >
+      <mat-icon
+        [matBadge]="unreadCount() || null"
+        matBadgeColor="warn"
+        matBadgeSize="small"
+        [matBadgeHidden]="unreadCount() === 0"
+      >
+        notifications
+      </mat-icon>
+    </button>
+
+    <mat-menu #notificationsMenu="matMenu">
+      <div class="notifications-menu">
+        <div class="notifications-menu__title">Notificações</div>
+        @if (notifications().length === 0) {
+          <p class="notifications-menu__empty">Você está em dia — nada novo por aqui.</p>
+        } @else {
+          @for (item of notifications(); track item.id) {
+            <div class="notifications-menu__item">
+              <span class="notifications-menu__dot"></span>
+              <div>
+                <p class="notifications-menu__message">{{ item.message }}</p>
+                <span class="notifications-menu__time">{{ item.time }}</span>
+              </div>
+            </div>
+          }
+        }
+      </div>
+    </mat-menu>
+
+    <button
+      class="toolbar__admin"
+      type="button"
+      aria-label="Menu do usuário Admin"
+      matTooltip="Admin"
+      [matMenuTriggerFor]="adminMenu"
+    >
+      <span class="toolbar__avatar">AD</span>
+      <mat-icon class="toolbar__admin-caret">expand_more</mat-icon>
+    </button>
+
+    <mat-menu #adminMenu="matMenu">
+      <button mat-menu-item type="button" disabled>
+        <mat-icon>person</mat-icon>
+        <span>Perfil</span>
+      </button>
+      <button mat-menu-item type="button" disabled>
+        <mat-icon>settings</mat-icon>
+        <span>Configurações</span>
+      </button>
+    </mat-menu>
+  </div>
+</mat-toolbar>
+
+<main class="content">
+  <div class="page-header">
+    <div>
+      <h1 class="page-header__title">Usuários cadastrados</h1>
+      <p class="page-header__subtitle">Gerencie os usuários com acesso ao sistema</p>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <app-user-stats
+      [total]="totalUsers()"
+      [active]="activeUsers()"
+      [lastAccessLabel]="lastAccessLabel()"
+    ></app-user-stats>
+
+    <button mat-flat-button color="primary" class="new-user-btn" type="button" (click)="openCreateDialog()">
+      <mat-icon>add</mat-icon>
+      Novo usuário
+    </button>
+  </div>
+
+  <div class="table-card">
+    @if (loading()) {
+      <div class="state-panel">
+        <mat-spinner diameter="40"></mat-spinner>
+        <p>Carregando usuários...</p>
+      </div>
+    } @else if (error()) {
+      <div class="state-panel state-panel--error">
+        <mat-icon>error_outline</mat-icon>
+        <p>{{ error() }}</p>
+        <button mat-stroked-button color="warn" type="button" (click)="onRetry()">Tentar novamente</button>
+      </div>
+    } @else if (isEmpty()) {
+      <div class="state-panel">
+        <mat-icon>person_search</mat-icon>
+        <p>Nenhum usuário encontrado.</p>
+      </div>
+    } @else {
+      <div class="table-scroll">
+        <table class="users-table">
+          <thead>
+            <tr>
+              <th (click)="toggleSort('name')">
+                USUÁRIO
+                <mat-icon class="sort-icon" [class.sort-icon--active]="sortColumn() === 'name'">
+                  {{ sortColumn() === 'name' && sortDirection() === 'desc' ? 'arrow_downward' : 'arrow_upward' }}
+                </mat-icon>
+              </th>
+              <th (click)="toggleSort('email')">
+                E-MAIL
+                <mat-icon class="sort-icon" [class.sort-icon--active]="sortColumn() === 'email'">
+                  {{ sortColumn() === 'email' && sortDirection() === 'desc' ? 'arrow_downward' : 'arrow_upward' }}
+                </mat-icon>
+              </th>
+              <th (click)="toggleSort('phone')">
+                TELEFONE
+                <mat-icon class="sort-icon" [class.sort-icon--active]="sortColumn() === 'phone'">
+                  {{ sortColumn() === 'phone' && sortDirection() === 'desc' ? 'arrow_downward' : 'arrow_upward' }}
+                </mat-icon>
+              </th>
+              <th (click)="toggleSort('status')">
+                STATUS
+                <mat-icon class="sort-icon" [class.sort-icon--active]="sortColumn() === 'status'">
+                  {{ sortColumn() === 'status' && sortDirection() === 'desc' ? 'arrow_downward' : 'arrow_upward' }}
+                </mat-icon>
+              </th>
+              <th class="col-actions-header">AÇÕES</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (user of paginatedUsers(); track trackByUserId($index, user)) {
+              <tr
+                app-user-row
+                [user]="user"
+                [statusUpdating]="statusUpdatingId() === user.id"
+                [deleting]="deletingId() === user.id"
+                (view)="openViewDialog($event)"
+                (edit)="openEditDialog($event)"
+                (remove)="onDelete($event)"
+                (statusChange)="onStatusChange($event)"
+              ></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pagination">
+        <div class="pagination__size">
+          <span>Itens por página:</span>
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="pagination__select">
+            <mat-select [value]="pageSize()" (selectionChange)="setPageSize($event.value)">
+              @for (size of pageSizeOptions; track size) {
+                <mat-option [value]="size">{{ size }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <span class="pagination__range">{{ rangeLabel() }}</span>
+
+        <div class="pagination__controls">
+          <button mat-icon-button type="button" [disabled]="currentPageIndex() === 0" (click)="goToPage(0)">
+            <mat-icon>first_page</mat-icon>
+          </button>
+          <button
+            mat-icon-button
+            type="button"
+            [disabled]="currentPageIndex() === 0"
+            (click)="goToPage(currentPageIndex() - 1)"
+          >
+            <mat-icon>chevron_left</mat-icon>
+          </button>
+          <span class="pagination__page">{{ currentPageIndex() + 1 }}</span>
+          <button
+            mat-icon-button
+            type="button"
+            [disabled]="currentPageIndex() >= totalPages() - 1"
+            (click)="goToPage(currentPageIndex() + 1)"
+          >
+            <mat-icon>chevron_right</mat-icon>
+          </button>
+          <button
+            mat-icon-button
+            type="button"
+            [disabled]="currentPageIndex() >= totalPages() - 1"
+            (click)="goToPage(totalPages() - 1)"
+          >
+            <mat-icon>last_page</mat-icon>
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+</main>
+
+<button
+  mat-fab
+  color="primary"
+  class="fab-add"
+  aria-label="Adicionar novo usuário"
+  type="button"
+  (click)="openCreateDialog()"
+>
+  <mat-icon>add</mat-icon>
+</button>

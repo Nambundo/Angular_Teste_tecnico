@@ -1,0 +1,28 @@
+<button
+  type="button"
+  class="status-badge"
+  [class]="'status-badge--' + status.toLowerCase()"
+  [matMenuTriggerFor]="statusMenu"
+  [disabled]="updating"
+  aria-haspopup="menu"
+>
+  @if (updating) {
+    <mat-spinner diameter="12"></mat-spinner>
+  } @else {
+    <span class="status-badge__dot"></span>
+  }
+  {{ statusLabel }}
+</button>
+
+<mat-menu #statusMenu="matMenu" class="status-menu-panel">
+  <div class="status-menu-title">Alterar status</div>
+  @for (option of statuses; track option.value) {
+    <button mat-menu-item (click)="select(option.value)">
+      <span class="status-menu-dot" [class]="'status-menu-dot--' + option.value.toLowerCase()"></span>
+      <span class="status-menu-label">{{ option.label }}</span>
+      @if (option.value === status) {
+        <mat-icon class="status-menu-check">check</mat-icon>
+      }
+    </button>
+  }
+</mat-menu>

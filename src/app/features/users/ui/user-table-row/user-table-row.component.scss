@@ -1,0 +1,96 @@
+:host {
+  display: table-row;
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color 0.15s ease;
+}
+
+:host:hover {
+  background-color: var(--surface-alt);
+}
+
+td {
+  padding: 14px 16px;
+  vertical-align: middle;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.user-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__name {
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  &__email-mobile {
+    display: none;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+  }
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--avatar-bg);
+  color: var(--avatar-fg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.8rem;
+  flex: 0 0 auto;
+}
+
+.col-email {
+  color: var(--text-secondary);
+}
+
+.phone-cell {
+  display: flex;
+  flex-direction: column;
+
+  &__type {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+}
+
+.actions-cell {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.danger-icon {
+  color: var(--danger);
+}
+
+::ng-deep .danger-item {
+  color: var(--danger);
+
+  .mat-icon {
+    color: var(--danger);
+  }
+}
+
+@media (max-width: 720px) {
+  .col-email,
+  .col-phone {
+    display: none;
+  }
+
+  .user-cell__email-mobile {
+    display: block;
+  }
+}

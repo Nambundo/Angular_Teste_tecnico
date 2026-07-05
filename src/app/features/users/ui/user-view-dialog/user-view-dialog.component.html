@@ -1,0 +1,68 @@
+<div class="view-dialog">
+  <mat-dialog-content>
+
+    <div class="profile">
+      <span class="profile__avatar">{{ initials }}</span>
+
+      <div class="profile__info">
+        <span class="profile__name">{{ user.name }}</span>
+
+        <span class="role-chip">
+          <mat-icon>shield</mat-icon>
+          {{ roleLabel }}
+        </span>
+      </div>
+
+      <button class="close-btn" mat-icon-button mat-dialog-close aria-label="Fechar">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <h3 class="section-title">Informações pessoais</h3>
+
+    <dl class="info-list">
+      <div class="info-row">
+        <dt><mat-icon>mail</mat-icon>E-mail</dt>
+        <dd>{{ user.email }}</dd>
+      </div>
+
+      <div class="info-row">
+        <dt><mat-icon>call</mat-icon>Telefone</dt>
+        <dd>{{ user.phone }}</dd>
+      </div>
+
+      <div class="info-row">
+        <dt><mat-icon>smartphone</mat-icon>Tipo de telefone</dt>
+        <dd>{{ phoneTypeLabel }}</dd>
+      </div>
+    </dl>
+
+    <h3 class="section-title">Informações de acesso</h3>
+
+    <dl class="info-list">
+      <div class="info-row">
+        <dt><mat-icon>person</mat-icon>Status</dt>
+        <dd class="status-value" [class]="'status-value--' + user.status.toLowerCase()">
+          <span class="status-value__dot"></span>
+          {{ statusLabel }}
+        </dd>
+      </div>
+
+      <div class="info-row">
+        <dt><mat-icon>badge</mat-icon>Perfil</dt>
+        <dd>{{ roleLabel }}</dd>
+      </div>
+
+      <div class="info-row">
+        <dt><mat-icon>schedule</mat-icon>Último acesso</dt>
+        <dd>{{ formatDate(user.lastAccess) }}</dd>
+      </div>
+
+      <div class="info-row">
+        <dt><mat-icon>event</mat-icon>Data de cadastro</dt>
+        <dd>{{ formatDate(user.createdAt) }}</dd>
+      </div>
+    </dl>
+
+  </mat-dialog-content>
+</div>

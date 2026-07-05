@@ -1,0 +1,122 @@
+/* Estilos e variáveis globais da aplicação. */
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+  background: var(--app-bg);
+  color: var(--text-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* ---------- Tema claro (padrão) ---------- */
+:root,
+[data-theme='light'] {
+  --app-bg: #f1f5f9;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --border-color: #e2e8f0;
+
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+
+  --primary: #2563eb;
+  --primary-contrast: #ffffff;
+  --danger: #dc2626;
+
+  --toolbar-bg: #0f172a;
+  --toolbar-text: #f8fafc;
+  --toolbar-search-bg: rgba(255, 255, 255, 0.12);
+  --toolbar-search-fg: #e2e8f0;
+
+  --avatar-bg: #dbeafe;
+  --avatar-fg: #1d4ed8;
+
+  --info-banner-bg: #eff6ff;
+  --info-banner-fg: #1d4ed8;
+
+  --stat-blue-bg: #dbeafe;
+  --stat-blue-fg: #2563eb;
+  --stat-green-bg: #dcfce7;
+  --stat-green-fg: #16a34a;
+  --stat-purple-bg: #ede9fe;
+  --stat-purple-fg: #7c3aed;
+
+  --status-ativo-bg: #dcfce7;
+  --status-ativo-fg: #15803d;
+  --status-inativo-bg: #f1f5f9;
+  --status-inativo-fg: #64748b;
+  --status-pendente-bg: #fef3c7;
+  --status-pendente-fg: #b45309;
+  --status-bloqueado-bg: #fee2e2;
+  --status-bloqueado-fg: #dc2626;
+}
+
+/* ---------- Tema escuro ---------- */
+[data-theme='dark'] {
+  --app-bg: #0b1220;
+  --surface: #111827;
+  --surface-alt: #0c1424;
+  --border-color: #1f2937;
+
+  --text-primary: #e5e7eb;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+
+  --primary: #3b82f6;
+  --primary-contrast: #ffffff;
+  --danger: #f87171;
+
+  --toolbar-bg: #0a0f1c;
+  --toolbar-text: #e5e7eb;
+  --toolbar-search-bg: rgba(255, 255, 255, 0.08);
+  --toolbar-search-fg: #cbd5e1;
+
+  --avatar-bg: #1e3a8a;
+  --avatar-fg: #bfdbfe;
+
+  --info-banner-bg: #0f2444;
+  --info-banner-fg: #93c5fd;
+
+  --stat-blue-bg: #1e3a5f;
+  --stat-blue-fg: #60a5fa;
+  --stat-green-bg: #163a26;
+  --stat-green-fg: #4ade80;
+  --stat-purple-bg: #2e1f4d;
+  --stat-purple-fg: #c4b5fd;
+
+  --status-ativo-bg: #14301f;
+  --status-ativo-fg: #4ade80;
+  --status-inativo-bg: #1f2937;
+  --status-inativo-fg: #9ca3af;
+  --status-pendente-bg: #3a2c0d;
+  --status-pendente-fg: #fbbf24;
+  --status-bloqueado-bg: #3a1414;
+  --status-bloqueado-fg: #f87171;
+}
+
+/* Ajustes finos para os componentes do Angular Material herdarem o tema. */
+[data-theme='dark'] {
+  .mat-mdc-dialog-container .mdc-dialog__surface,
+  .mat-mdc-menu-panel,
+  .mat-mdc-select-panel {
+    background-color: var(--surface) !important;
+    color: var(--text-primary) !important;
+  }
+
+  .mat-mdc-form-field {
+    --mdc-outlined-text-field-outline-color: var(--border-color);
+    --mdc-outlined-text-field-label-text-color: var(--text-secondary);
+    --mdc-outlined-text-field-input-text-color: var(--text-primary);
+  }
+
+  .mat-mdc-menu-item .mat-icon,
+  .mat-mdc-menu-item {
+    color: var(--text-primary);
+  }
+}

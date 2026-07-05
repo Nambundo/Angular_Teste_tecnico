@@ -1,0 +1,64 @@
+.stats {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  flex: 1 1 auto;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 16px 20px;
+  flex: 1 1 220px;
+  min-width: 220px;
+
+  &__icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+
+    &--blue {
+      background: var(--stat-blue-bg);
+      color: var(--stat-blue-fg);
+    }
+    &--green {
+      background: var(--stat-green-bg);
+      color: var(--stat-green-fg);
+    }
+    &--purple {
+      background: var(--stat-purple-bg);
+      color: var(--stat-purple-fg);
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  &__label {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+  }
+
+  &__value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-primary);
+
+    &--small {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+  }
+}
